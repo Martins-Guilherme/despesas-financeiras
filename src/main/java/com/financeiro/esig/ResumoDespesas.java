@@ -21,6 +21,24 @@ public class ResumoDespesas {
 
   }
 
+  public static double somarDespesas(List<Despesa> despesas) {
+    double totalGeral = 0;
+    for (Despesa despesa : despesas) {
+      totalGeral += despesa.getValor();
+    }
+    return totalGeral;
+  }
+
+  public static Map<String, Double> somarPorCategoria(List<Despesa> despesas) {
+    Map<String, Double> totalPorCategoria = new HashMap<>();
+    for (Despesa despesa : despesas) {
+      String categoria = despesa.getCategoria();
+      double somaAtual = totalPorCategoria.getOrDefault(categoria, 0.0);
+      totalPorCategoria.put(categoria, somaAtual + despesa.getValor());
+    }
+    return totalPorCategoria;
+  }
+
   public static void main(String[] args) {
     List<Despesa> despesas = new ArrayList<>(List.of(
         new Despesa("Supermercado", 134.90),
@@ -28,23 +46,14 @@ public class ResumoDespesas {
         new Despesa("Lazer", 89.50),
         new Despesa("Supermercado", 20.00)));
 
-    double totalGeral = 0;
-    Map<String, Double> totalPorCategoria = new HashMap<>();
-
-    for (Despesa d : despesas) {
-      totalGeral += d.getValor();
-      totalPorCategoria.put(d.getCategoria(),
-          totalPorCategoria.getOrDefault(d.getCategoria(), 0.0)
-              + d.getValor());
-    }
+    double totalGeral = somarDespesas(despesas);
+    Map<String, Double> somarMap = somarPorCategoria(despesas);
 
     System.out.printf("Total geral: R$ %.2f%n", totalGeral);
-    for (Map.Entry<String, Double> e : totalPorCategoria.entrySet()) {
+    for (Map.Entry<String, Double> e : somarMap.entrySet()) {
       System.out.printf("%s : R$ %.2f%n", e.getKey(), e.getValue());
     }
 
-    System.out.println(criarDespesaSegura("Lazer", "89.50"));
-    System.out.println(criarDespesaSegura("Lazer", "abc"));
     try {
       criarDespesaSegura("Lazer", "-10");
     } catch (IllegalArgumentException e) {
