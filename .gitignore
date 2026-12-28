@@ -34,3 +34,4 @@ build/
 
 ## Hibernate
 src/main/resources/hibernate.cfg.xml
+src/main/resources/application.properties
