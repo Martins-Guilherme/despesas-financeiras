@@ -32,11 +32,11 @@ public class Despesa implements Exportavel {
     return valor;
   }
 
-  public void setValor(Double valor) {
+  public void setValor(double valor) {
     this.valor = valor;
   }
 
-  public Long getId(){
+  public Long getId() {
     return id;
   }
 

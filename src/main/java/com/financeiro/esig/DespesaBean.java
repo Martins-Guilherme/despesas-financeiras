@@ -9,30 +9,30 @@ import jakarta.inject.Named;
 @Named
 @ViewScoped
 public class DespesaBean implements Serializable {
-  private String descricao;
+  private String cetegoria;
   private double valor;
   private final List<Despesa> despesas = new ArrayList<>();
 
   public void salvar() {
-    despesas.add(new Despesa(descricao, valor));
-    descricao = null;
+    despesas.add(new Despesa(cetegoria, valor));
+    cetegoria = null;
     valor = 0;
   }
 
-  public String getDescricao() {
-    return descricao;
+  public void setDescricao(String cetegoria) {
+    this.cetegoria = cetegoria;
   }
 
-  public void setDescricao(String descricaoString) {
-    this.descricao = descricaoString;
+  public String getDescricao() {
+    return cetegoria;
   }
 
   public double getValor() {
     return valor;
   }
 
-  public void setValor(Double valorDouble) {
-    this.valor = valorDouble;
+  public void setValor(double valor) {
+    this.valor = valor;
   }
 
   public List<Despesa> getDespesas() {
